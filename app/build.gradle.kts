@@ -50,6 +50,16 @@ android {
             "NOTIFICATION_HUB_SHARED_SECRET",
             localOrEnv("notificationHubSharedSecret", "NOTIFICATION_HUB_SHARED_SECRET").toBuildConfigString()
         )
+
+        buildConfigField(
+            "String",
+            "NOTIFICATIONHUB_WEB_BASE_URL",
+            localOrEnv(
+                "notificationHubWebBaseUrl",
+                "NOTIFICATIONHUB_WEB_BASE_URL",
+                "https://notificationhub.katproductions.co.nz"
+            ).toBuildConfigString()
+        )
     }
 
     buildTypes {

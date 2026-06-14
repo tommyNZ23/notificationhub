@@ -10,19 +10,21 @@ data class NotificationMessage(
     val id: String,
     val receivedAtMillis: Long,
     val title: String,
-    val body: String
+    val body: String,
+    val webUrl: String? = null
 )
 
 object NotificationMessageStore {
     private const val PREFS_NAME = "notificationhub_messages"
     private const val KEY_MESSAGES = "messages"
 
-    fun addMessage(context: Context, title: String, body: String) {
+    fun addMessage(context: Context, title: String, body: String, messageId: String? = null, webUrl: String? = null) {
         val message = NotificationMessage(
-            id = UUID.randomUUID().toString(),
+            id = messageId?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString(),
             receivedAtMillis = System.currentTimeMillis(),
             title = title,
-            body = body
+            body = body,
+            webUrl = webUrl?.takeIf { it.isNotBlank() }
         )
 
         val messages = listOf(message) + getMessages(context)
@@ -50,7 +52,8 @@ object NotificationMessageStore {
                         id = id,
                         receivedAtMillis = item.optLong("receivedAtMillis"),
                         title = item.optString("title"),
-                        body = item.optString("body")
+                        body = item.optString("body"),
+                        webUrl = item.optString("webUrl").takeIf { it.isNotBlank() }
                     )
                 )
             }
@@ -80,6 +83,7 @@ object NotificationMessageStore {
                     .put("receivedAtMillis", message.receivedAtMillis)
                     .put("title", message.title)
                     .put("body", message.body)
+                    .put("webUrl", message.webUrl ?: "")
             )
         }
 
