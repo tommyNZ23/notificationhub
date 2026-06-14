@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -32,7 +33,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             ?: remoteMessage.data["body"]
             ?: "You have a new message"
 
-        NotificationMessageStore.addMessage(this, title, body)
+        val messageId = remoteMessage.data["messageId"]?.takeIf { it.isNotBlank() }
+        val webUrl = remoteMessage.data["webUrl"]?.takeIf { it.isNotBlank() }
+            ?: messageId?.let { "${BuildConfig.NOTIFICATIONHUB_WEB_BASE_URL}/?messageId=${Uri.encode(it)}" }
+
+        NotificationMessageStore.addMessage(this, title, body, messageId, webUrl)
         showNotification(title, body)
     }
 
@@ -61,7 +66,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         val pendingIntent = PendingIntent.getActivity(
             this,
-            0,
+            notificationId,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
