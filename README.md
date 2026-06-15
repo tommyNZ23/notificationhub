@@ -2,6 +2,36 @@
 
 NotificationHub is a native Android app that signs users in with Google, registers the device's Firebase Cloud Messaging token with a backend API, and displays incoming FCM messages as Android notifications.
 
+## Project Map
+
+This Android repo is only one part of the NotificationHub system. Other related code lives in separate local repos/folders:
+
+| Area | Local path | GitHub repo | Notes |
+| --- | --- | --- | --- |
+| Android app | `C:\projects\android\notificationhub` | `tommyNZ23/notificationhub` | Native Kotlin/Compose app. Notification taps open the app; tapping a message card opens the web inbox detail URL. |
+| Web inbox | `X:\Personal\michael\Projects\katproductions.co.nz\notificationhub` | `tommyNZ23/katproductions-co-nz` | React + TypeScript inbox hosted at `https://notificationhub.katproductions.co.nz`. This is part of the katproductions website repo. |
+| Lambda/API | `X:\Personal\michael\Projects\AWSLambda1` | `tommyNZ23/aws-lambdas` | BodyGood email parser, DynamoDB message persistence, SNS/FCM payload creation, and `NotificationHub.MessagesApi`. |
+| AWS infrastructure | `C:\projects\aws-infrastructure` | `tommyNZ23/aws-infrastructure` | Terraform. Production root is `C:\projects\aws-infrastructure\environments\prod`. |
+
+If a Codex session starts in this Android folder, check the other paths above before assuming the missing web/API/infrastructure code is unavailable.
+
+Older copied working folders may exist, but are not canonical:
+
+- `C:\projects\notificationhub-workspace` was the previous Terraform workspace and can be treated as old once renamed/removed.
+- `C:\projects\notificationhub-web-build` was a duplicate web build/staging copy. The canonical web app is under the katproductions repo above.
+
+## System Overview
+
+Inbound booking emails are stored in the existing S3 bucket `bodygood-inbound-email`. The BodyGood parser Lambda reads the raw email, extracts booking metadata, stores metadata in DynamoDB table `NotificationHubMessages`, and publishes push notifications. The Android app stores received notifications locally and displays them as booking cards. The protected web inbox reads message metadata and original raw email content through the Messages API.
+
+The web inbox URL pattern is:
+
+```text
+https://notificationhub.katproductions.co.nz/?messageId=<messageId>
+```
+
+The raw original email is not duplicated; DynamoDB stores the source S3 bucket/key reference.
+
 ## Stack
 
 - Kotlin
