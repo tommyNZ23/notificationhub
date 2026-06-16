@@ -17,8 +17,8 @@ If a Codex session starts in this Android folder, check the other paths above be
 
 Older copied working folders may exist, but are not canonical:
 
-- `C:\projects\notificationhub-workspace` was the previous Terraform workspace and can be treated as old once renamed/removed.
-- `C:\projects\notificationhub-web-build` was a duplicate web build/staging copy. The canonical web app is under the katproductions repo above.
+- `C:\projects\OLD_notificationhub-workspace` was the previous Terraform workspace. The canonical Terraform now lives in `C:\projects\aws-infrastructure`.
+- `C:\projects\OLD_notificationhub-web-build` was a duplicate web build/staging copy. The canonical web app is under the katproductions repo above.
 
 ## System Overview
 
