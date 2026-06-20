@@ -13,7 +13,9 @@ This Android repo is only one part of the NotificationHub system. Other related 
 | Lambda/API | `X:\Personal\michael\Projects\AWSLambda1` | `tommyNZ23/aws-lambdas` | BodyGood email parser, DynamoDB message persistence, SNS/FCM payload creation, and `NotificationHub.MessagesApi`. |
 | AWS infrastructure | `C:\projects\aws-infrastructure` | `tommyNZ23/aws-infrastructure` | Terraform. Production root is `C:\projects\aws-infrastructure\environments\prod`. |
 
-If a Codex session starts in this Android folder, check the other paths above before assuming the missing web/API/infrastructure code is unavailable.
+If a Codex session starts in this Android folder, check the other paths above before assuming the missing web/API/infrastructure code is unavailable. Likewise, if a session starts in any related repo, it can still be given fix instructions for another part of the NotificationHub system.
+
+The BodyGood website repo is not part of the NotificationHub ecosystem.
 
 Older copied working folders may exist, but are not canonical:
 
